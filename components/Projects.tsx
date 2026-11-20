@@ -2,7 +2,7 @@ import { projects } from "@/lib/content";
 
 export function Projects() {
   return (
-    <section className="pt-[clamp(4rem,11.15vw,11.77rem)]">
+    <section className="pb-12 pt-24" id="proyectos">
       <div className="shell">
         <h2 className="text-h2 font-bold leading-none tracking-[-0.02em]">{projects.title}</h2>
 

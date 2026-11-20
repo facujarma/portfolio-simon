@@ -2,7 +2,7 @@ import { cover } from "@/lib/content";
 
 export function Cover() {
   return (
-    <section className="pt-[clamp(9rem,32.9vw,34.75rem)]">
+    <section className="pt-[9rem]">
       <div className="shell">
         <div className="relative inline-block text-name">
           {/* Bloques de color: decorativos, dimensionados en em respecto del nombre */}

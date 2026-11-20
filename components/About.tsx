@@ -7,7 +7,7 @@ type Group =
 function GroupBlock({ group }: { group: Group }) {
   return (
     <div>
-      <h3 className="text-eyebrow font-bold leading-none tracking-[-0.01em]">{group.heading}</h3>
+      <h3 className="text-eyebrow font-bold leading-none tracking-[-0.01em]" id="sobre-mi">{group.heading}</h3>
 
       {"rows" in group ? (
         <dl className="mt-[0.95rem] space-y-[0.32rem] text-copy leading-[1.55] text-body">
@@ -58,10 +58,10 @@ export function About() {
   ];
 
   return (
-    <section className="pt-[clamp(6rem,50.7vw,53.57rem)]">
-      <div className="shell grid gap-[clamp(2.5rem,3.5vw,3.5rem)] lg:grid-cols-[42.5%_1fr] lg:gap-0">
+    <section className="pt-24">
+      <div className="shell grid gap-[2.5rem] lg:grid-cols-[42.5%_1fr] lg:gap-0">
         <div>
-        <h2 className="text-h2 font-bold leading-none tracking-[-0.02em]">{about.title}</h2>
+          <h2 className="text-h2 font-bold leading-none tracking-[-0.02em]">{about.title}</h2>
 
           <figure className="mt-[clamp(0.6rem,0.45vw,0.5rem)] ml-[clamp(0rem,5.86vw,6.19rem)] w-[clamp(15rem,19.7vw,20.8rem)]">
             {/* TODO: reemplazar por la foto de perfil */}

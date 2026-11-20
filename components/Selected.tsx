@@ -7,7 +7,7 @@ function Rule({ className = "" }: { className?: string }) {
 
 export function Selected() {
   return (
-    <section className="pt-[clamp(4rem,6.5vw,6.83rem)]">
+    <section className="py-[6.83rem] bg-black text-white" id="selected">
       <div className="shell">
         <h2 className="text-h2 font-bold leading-none tracking-[-0.02em]">{selected.title}</h2>
         <Rule className="mt-[clamp(0.75rem,1.1vw,1.15rem)]" />
@@ -20,9 +20,7 @@ export function Selected() {
               <p className="text-eyebrow font-bold leading-none">{entry.eyebrow}</p>
 
               <h3
-                className={`mt-[clamp(0.75rem,1.5vw,1.55rem)] flex items-center gap-[0.25em] text-feature font-bold leading-[0.75] tracking-[-0.045em] ${
-                  i === 1 ? "italic tracking-[-0.035em]" : ""
-                }`}
+                className={`mt-[clamp(0.75rem,1.5vw,1.55rem)] flex items-center gap-[0.25em] text-feature font-bold leading-[0.75] tracking-[-0.045em]`}
               >
                 {entry.title}
                 {"icon" in entry && entry.icon && (
@@ -63,7 +61,7 @@ export function Selected() {
                   </div>
 
                   <div className="flex flex-col items-start gap-[clamp(1.25rem,2.2vw,2.3rem)] lg:items-end lg:justify-between lg:text-right">
-                    <div className="space-y-[1.05em] text-copy leading-[1.55] text-body lg:max-w-[43.6rem] lg:text-right">
+                    <div className="space-y-[1.05em] text-copy leading-[1.55] text-body lg:max-w-[43.6rem] lg:text-right text-white">
                       {entry.body.map((p, k) => (
                         <p key={k}>{p}</p>
                       ))}
@@ -83,7 +81,7 @@ export function Selected() {
               ) : (
                 <div className="mt-[clamp(0.6rem,0.85vw,0.9rem)] max-w-[62.5rem] space-y-[1.05em] text-copy leading-[1.55] text-body">
                   {entry.body.map((p, k) => (
-                    <p key={k} className="underline decoration-line decoration-1 underline-offset-[0.22em]">
+                    <p key={k} className="text-white">
                       {p}
                     </p>
                   ))}

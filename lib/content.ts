@@ -11,7 +11,12 @@ export const cover = {
 
 export const index = {
   title: "00. Índice",
-  items: ["01. Sobre mí", "02. Proyectos", "03. Seleccionados"],
+  items: [
+    { name: "01. Sobre mí", link: "#sobre-mi" },
+    { name: "02. Proyectos", link: "#proyectos" },
+    { name: "03. Selección", link: "#selected" }
+  ]
+  
 };
 
 export const about = {
