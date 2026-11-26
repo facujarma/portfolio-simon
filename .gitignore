@@ -2,3 +2,4 @@ node_modules
 .next
 .design
 tsconfig.tsbuildinfo
+next-env.d.ts
