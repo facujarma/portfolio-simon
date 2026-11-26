@@ -47,7 +47,7 @@ contenedor, así que se adapta sin recetas de `vw`.
 Todo el copy está en **`lib/content.ts`**. Los campos con `TODO` son placeholders del Figma:
 
 - `projects.items` → el diseño dice **“Nombre”**, **“Año”** y Lorem ipsum.
-- `about` → falta la foto (la caja punteada).
+- `about.photo` → la foto de Sobre mí (`public/simon.jpg`); reemplazala por una versión final si cambia.
 - `team.entries[0].link.href` → URL del repositorio de Dead Silence.
 - `footer.contacts` → Instagram apunta a un perfil de ejemplo.
 

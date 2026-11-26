@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { about } from "@/lib/content";
 
 type Group =
@@ -48,7 +49,14 @@ export function About() {
           <h2 className="heading">{about.title}</h2>
 
           <figure className="mt-8 w-full max-w-sm">
-            <div className="aspect-[3/4] w-full border border-dashed border-mist/70" />
+            <Image
+              src={about.photo.src}
+              alt={about.photo.alt}
+              width={720}
+              height={960}
+              sizes="(min-width: 1024px) 24rem, 90vw"
+              className="aspect-[3/4] w-full object-cover"
+            />
             <figcaption className="mt-4 text-small leading-relaxed text-ink/65">
               {about.bio}
             </figcaption>

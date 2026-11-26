@@ -22,6 +22,7 @@ export const index = {
 export const about = {
   id: "sobre-mi",
   title: "01. Sobre mí",
+  photo: { src: "/simon.jpg", alt: "Simón Nosovitzky" },
   bio: "Soy un estudiante de arquitectura de primer año en la Universidad Torcuato Di Tella. Me interesa el diseño de espacios, de interiores, web y 3D, y la música.",
   columns: [
     [
