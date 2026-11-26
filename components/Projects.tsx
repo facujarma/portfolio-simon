@@ -1,82 +1,40 @@
-"use client";
-
-import { useRef, useState } from "react";
 import { projects } from "@/lib/content";
 
 export function Projects() {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  const goTo = (direction: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    const step = (card?.offsetWidth ?? el.clientWidth) + 40;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
-
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    const progress = max > 0 ? el.scrollLeft / max : 0;
-    setActive(Math.round(progress * (projects.items.length - 1)));
-  };
-
   return (
     <section id={projects.id} className="section scroll-mt-8">
       <div className="shell">
         <h2 className="heading">{projects.title}</h2>
-      </div>
 
-      <div className="shell">
-        <div
-          ref={track}
-          onScroll={onScroll}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-10 overflow-x-auto pb-2"
-        >
-          {projects.items.map((project, i) => (
-            <article key={i} className="w-[82vw] max-w-[44rem] shrink-0 snap-start">
-              <h3 className="text-display font-bold leading-[0.95] tracking-tight">
-                {project.name}
-              </h3>
+        <div className="mt-14 space-y-24 md:mt-16 md:space-y-32">
+          {projects.items.map((project, i) => {
+            const flipped = i % 2 === 1;
 
-              <div className="mt-8 grid gap-6 sm:grid-cols-[1.15fr_1fr]">
-                {/* TODO: imagen del proyecto */}
-                <div className="aspect-[724/687] w-full bg-rule" />
-                <p className="text-small leading-relaxed text-ink/70">{project.description}</p>
-              </div>
+            return (
+              <article key={i} className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
+                {/* Bloque del proyecto: título, imagen y año */}
+                <div className={flipped ? "md:order-2" : ""}>
+                  <h3 className="text-display font-bold leading-[0.95] tracking-tight">
+                    {project.name}
+                  </h3>
 
-              <p className="mt-5 text-small font-semibold">{project.year}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+                  {/* TODO: imagen del proyecto */}
+                  <div className="mt-8 aspect-[724/687] w-full bg-rule" />
 
-      {/* Controles del carrusel */}
-      <div className="mt-12 bg-rule">
-        <div className="shell flex items-center justify-between py-10 md:py-14">
-          <button
-            type="button"
-            onClick={() => goTo(-1)}
-            aria-label="Proyecto anterior"
-            className="text-5xl leading-none transition-opacity hover:opacity-40 md:text-6xl"
-          >
-            ←
-          </button>
+                  <p className="mt-5 text-small font-semibold">{project.year}</p>
+                </div>
 
-          <span className="text-small uppercase tracking-[0.22em] text-ink/45">
-            {String(active + 1).padStart(2, "0")} / {String(projects.items.length).padStart(2, "0")}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => goTo(1)}
-            aria-label="Proyecto siguiente"
-            className="text-5xl leading-none transition-opacity hover:opacity-40 md:text-6xl"
-          >
-            →
-          </button>
+                {/* Descripción: a la derecha del primero, a la izquierda del segundo */}
+                <p
+                  className={`max-w-md text-small leading-relaxed text-ink/70 md:pt-3 ${
+                    flipped ? "md:order-1" : "md:justify-self-end"
+                  }`}
+                >
+                  {project.description}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

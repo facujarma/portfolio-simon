@@ -78,12 +78,4 @@ body {
       padding-block: 7rem;
     }
   }
-
-  /* El carrusel se navega con las flechas: sin barra a la vista */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
 }

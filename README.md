@@ -21,13 +21,13 @@ npm run build   # build de producción
 | Portada | `Cover.tsx` | blanco |
 | 00. Índice | `IndexSection.tsx` | crema |
 | 01. Sobre mí | `About.tsx` | blanco |
-| 02. Proyectos | `Projects.tsx` (carrusel) | blanco + banda gris |
+| 02. Proyectos | `Projects.tsx` | blanco |
 | 03. Proyectos en equipo | `TeamProjects.tsx` | negro |
 | 04. Extras | `Extras.tsx` | crema |
 | Contacto | `Footer.tsx` | negro |
 
-El carrusel de proyectos es un client component: usa scroll-snap nativo y dos flechas
-que avanzan una tarjeta; el contador `01 / 02` se calcula con el scroll.
+Los proyectos van apilados y alternados: el primero con la descripción a la derecha,
+el segundo con la descripción a la izquierda y la imagen sobre el margen derecho.
 
 ## Sistema de estilos
 
@@ -65,7 +65,7 @@ components/
   Cover.tsx       nombre + bloques de color + crédito
   IndexSection.tsx
   About.tsx       foto, bio y datos en dos columnas
-  Projects.tsx    carrusel con flechas y contador
+  Projects.tsx    proyectos apilados y alternados
   TeamProjects.tsx
   Extras.tsx
   Footer.tsx
